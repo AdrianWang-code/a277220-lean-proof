@@ -24,4 +24,4 @@ lake env lean Main.lean
 - `Conclusion.lean`：由比值不等式回到整数题面，拼接有限与无限段。
 - `check.py`（Python 3 + SymPy）：独立的整数与多项式复算，不是 Lean 证明依赖。
 
-Neon 提供候选及比值夹逼思路，ChatGPT 和 Astra 子代理参与推导、审计和形式化。公开查重未发现同一命题的既有证明；这不是首证声明。
+Gemini 4 Neon 提供候选及比值夹逼思路，ChatGPT 和 Astra 子代理参与推导、审计和形式化。公开查重未发现同一命题的既有证明；这不是首证声明。
