@@ -1,5 +1,7 @@
 # A277220 — Kowitz–Zhao Conjecture 26
 
+简体中文 · [English](README.en.md)
+
 对 [Kowitz–Zhao, Journal of Integer Sequences 29 (2026), Article 26.5.8, Conjecture 26](https://cs.uwaterloo.ca/journals/JIS/VOL29/Kowitz/kowitz7.pdf#page=20) 的 Lean 4 形式化。用原文的 Catalan–Fibonacci 二项卷积定义数列；证明它从 n=1 起为正，且两条对数平衡不等式对每个 n≥2 都严格成立。本证明不主张已确认学术优先权。
 
 ## 复现
