@@ -17,6 +17,8 @@ lake env lean Main.lean
 
 最终定理：`A277220.kowitz_zhao_conjecture_26`。原始 Lean 核验记录见根目录的 [verification-lean.txt](verification-lean.txt)，对应[整理前的固定提交](https://github.com/AdrianWang-code/a277220-lean-proof/tree/26919fa97cd43af9b048c10e2b32adeaf4320472)。这次只移动文件，不改变证明或依赖；复现旧提交时仍从仓库根目录运行。一并记录以便重现的版本：Lean 4.26.0，Mathlib commit `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`。
 
+[Windows 本机复现记录](verification-windows.txt)：仓库维护者 `AdrianWang-code` 使用 Antigravity（AGY）在自己的 Windows 电脑上复现了上述固定提交。项目构建、`Main.lean` 检查和定理的公理检查均通过。这与上面的 Linux 云端记录是两次不同的运行。
+
 ## 文件
 
 Lean 项目及随附的纸笔证明位于 [`lean-proof/`](lean-proof/)。

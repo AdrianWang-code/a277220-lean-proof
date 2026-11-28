@@ -1,0 +1,67 @@
+# A277220 Independent Verification Log (Windows)
+
+Run by: Antigravity (AGY) on the personal Windows computer of repository maintainer AdrianWang-code.
+Source: Existing local run logs from the prior verification run (not a re-run)
+Repository: https://github.com/AdrianWang-code/a277220-lean-proof
+OS: Microsoft Windows NT 10.0.26200.0 (x86_64)
+Timezone: Eastern Standard Time (UTC-05:00)
+Run Window (Local): 2026-11-28T03:56:41-05:00 to 2026-11-28T03:59:34-05:00
+Run Window (UTC): 2026-11-28T08:56:41Z to 2026-11-28T08:59:34Z
+
+## Revisions and Toolchain
+
+$ git rev-parse HEAD
+26919fa97cd43af9b048c10e2b32adeaf4320472
+
+$ git -C .lake/packages/mathlib rev-parse HEAD
+2df2f0150c275ad53cb3c90f7c98ec15a56a1a67
+
+$ lean --version
+Lean (version 4.26.0, x86_64-w64-windows-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+
+$ lake --version
+Lake version 5.0.0-src+d8204c9 (Lean version 4.26.0)
+
+## Build Verification
+
+$ lake build
+✔ [3062/3069] Built Tail (24s)
+✔ [3063/3069] Built Ratio (27s)
+ℹ [3064/3069] Built Finite (35s)
+info: Finite.lean:30:0: 'A277220.finite_check' depends on axioms: [propext, Quot.sound]
+info: Finite.lean:31:0: 'A277220.ratio_tail_initial' does not depend on any axioms
+✔ [3065/3069] Built Base (23s)
+⚠ [3066/3069] Built Bridge (19s)
+warning: Bridge.lean:82:6: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Bridge.lean:145:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Bridge.lean:157:0: 'A277220.b_recur' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bridge.lean:158:0: 'A277220.binet_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3067/3069] Built Conclusion (18s)
+info: Conclusion.lean:108:0: 'A277220.Conclusion.b_scaled_recur' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Conclusion.lean:109:0: 'A277220.Conclusion.combine_finite_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3068/3069] Built Main (18s)
+info: Main.lean:89:0: 'A277220.kowitz_zhao_conjecture_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3069 jobs).
+Exit code: 0
+
+## Direct File Elaboration and Axioms
+
+$ lake env lean Main.lean
+'A277220.kowitz_zhao_conjecture_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code: 0
+
+## Kernel Statement and Axiom Audit (import Main)
+
+#check @A277220.kowitz_zhao_conjecture_26
+A277220.kowitz_zhao_conjecture_26 : have s := fun n =>
+  ∑ k ∈ Finset.range (n + 1), n.choose k * catalan (n - k) * Nat.fib k;
+(∀ (n : ℕ), 1 ≤ n → 0 < s n) ∧
+  ∀ (n : ℕ), 2 ≤ n → s n ^ 2 < s (n - 1) * s (n + 1) ∧ n * (s (n - 1) * s (n + 1)) < (n + 1) * s n ^ 2
+
+#print axioms A277220.kowitz_zhao_conjecture_26
+'A277220.kowitz_zhao_conjecture_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code: 0

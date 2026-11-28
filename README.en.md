@@ -17,6 +17,8 @@ lake env lean Main.lean
 
 The main theorem is `A277220.kowitz_zhao_conjecture_26`. The [original Lean verification log](verification-lean.txt) corresponds to the [pinned commit before this reorganization](https://github.com/AdrianWang-code/a277220-lean-proof/tree/26919fa97cd43af9b048c10e2b32adeaf4320472). The proof and dependencies are unchanged; for that older commit, run the commands from its root instead. The recorded versions are Lean 4.26.0 and Mathlib commit `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`.
 
+[Local Windows reproduction log](verification-windows.txt): Repository maintainer `AdrianWang-code` ran Antigravity (AGY) on their own Windows computer to reproduce the checks at the pinned commit above. The project build, the `Main.lean` check, and the theorem's axiom audit all passed. This is a separate run from the cloud Linux verification above.
+
 ## Files
 
 The Lean project and accompanying written proof are in [`lean-proof/`](lean-proof/).
